@@ -94,6 +94,7 @@ class Fort(Building, Attacker):
         else:
             print(f"Крепость {self.get_name()} еще не достроена и не может стрелять!")
 
+
 class MobileHouse(Building, Moveable):
 
     def __init__(self, obj_id: int, name: str, x: int, y: int, built: bool = True):
