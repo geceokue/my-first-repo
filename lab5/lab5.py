@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from decimal import Decimal
 
+#proxy
 class OrderService(ABC):
     @abstractmethod
     def get_order(self, order_id):
@@ -16,7 +17,7 @@ class RealOrderService(OrderService):
     def get_order(self, order_id):
         return self.orders.get(order_id)
 
-#proxy
+
 class OrderProxy(OrderService):
     def __init__(self, service, username, is_admin=False):
         self.service = service
@@ -46,7 +47,8 @@ except PermissionError as error:
     print(error)
 
 print(admin.get_order(2))
-
+ 
+#adapter
 class Payment(ABC):
     @abstractmethod
     def pay(self, rubles):
@@ -56,7 +58,6 @@ class ExternalPaymentSystem:
     def charge(self, kopecks):
         return f"Оплата: {kopecks} копеек"
       
-#adapter
 class PaymentAdapter(Payment):
     def __init__(self, system):
         self.system = system
